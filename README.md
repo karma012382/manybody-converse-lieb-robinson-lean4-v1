@@ -65,3 +65,5 @@ This preprint has not been peer reviewed. Large language models (Claude Opus, Ge
 ## License
 
 Code, Lean 4 formalization, and verification scripts are licensed under the MIT License. Manuscript files (`MANUSCRIPT.md`, `MANUSCRIPT.tex`, and `MANUSCRIPT.pdf`) are licensed under CC BY 4.0. See `LICENSE`.
+
+If you build on these results, please cite this release and let us know: https://thebenchmarque.com/karma-research#krForm
