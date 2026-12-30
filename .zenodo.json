@@ -1,0 +1,131 @@
+{
+  "title": "Converse Lieb–Robinson Theorems, Exact Multichannel Propagation, and Sharp Body-Size Velocity Scaling",
+  "creators": [
+    {
+      "name": "Kim, Kangsu",
+      "affiliation": "KΛRMA Research",
+      "orcid": "0009-0003-3133-8151"
+    }
+  ],
+  "version": "1.0.0",
+  "upload_type": "software",
+  "description": "<p>Kangsu Kim, KΛRMA Research. Contact KARMA082@proton.me.</p><p>We establish sharp two-way (converse) Lieb–Robinson characterizations and optimal velocity scaling for finite quantum dynamics on arbitrary finite metric spaces. First, for many-body systems, we prove an exact equivalence between interaction diameter at most R together with cut quotient norm 2 J_cut(H) <= c and the pair of observable conditions consisting of common local-unitary approximation error d_S(U) <= c t (with ancilla dimension dim E = d_{S^c}) and factorial localization bounds delta_{S_{m-1}}((U tensor id) X) <= ||X|| (c t)^m / m!. The proof of the exact first-order commutator identity establishes ancilla dimension dim E = d_{S^c} via an extreme-point rank bound on bipartite partial-trace fibers (complemented by an explicit 3x2 rank-5 dual maximizer showing why extreme-point reduction is required). Second, with fixed qubit local dimension 2 and per-site interaction sum at most J, unbounded body size allows arbitrarily fast signal transmission (T < 3 pi / (4 J) time-dependently and T = pi sqrt(m) / (2 J) statically), and dropping positivity allows O(log m / J) transmission; imposing body size |Z| <= b restores a linear light cone with sharp two-sided velocity scaling Theta(b J R). Third, for single-particle multichannel propagation with Ky Fan q-norm cut budget J_q, we prove an exact two-way arsinh inequality across arbitrary cuts and identify the optimal uniform exponential rate b_*(lambda) = (J_q / q) sinh(lambda R). The archive contains the manuscript, a Lean 4.37.1 formalization of the core algebraic, spectral, extreme-point rank, and analytic inequalities with Mathlib v4.37.1, a kernel replay script, and an exact integer and rational Python verifier.</p><p>This preprint has not been peer reviewed. AI-Assistance Disclosure: Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean 4 formalization, and drafting. KΛRMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.</p>",
+  "keywords": [
+    "Lieb-Robinson bounds",
+    "converse Lieb-Robinson theorem",
+    "quantum many-body dynamics",
+    "operator growth",
+    "Ky Fan norm",
+    "spectrahedron extreme point",
+    "Lean 4"
+  ],
+  "publication_date": "2026-12-30",
+  "related_identifiers": [
+    {
+      "identifier": "10.1007/BF01645779",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "arXiv:2012.00741",
+      "scheme": "arxiv",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1007/s00023-022-01193-x",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "arXiv:1905.03682",
+      "scheme": "arxiv",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1007/s00220-021-04151-6",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "arXiv:2303.07386",
+      "scheme": "arxiv",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1088/1361-6633/acfaae",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "arXiv:1908.03997",
+      "scheme": "arxiv",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1103/PRXQuantum.1.010303",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1103/PhysRevLett.92.187902",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1287/moor.23.2.339",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1016/0024-3795(75)90075-0",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "arXiv:2209.01046",
+      "scheme": "arxiv",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1109/TAC.2023.3326058",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1137/0613006",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1073/pnas.37.11.760",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.7146/math.scand.a-11948",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.2140/pjm.1970.33.737",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1007/s00220-006-1556-1",
+      "scheme": "doi",
+      "relation": "cites"
+    },
+    {
+      "identifier": "arXiv:2006.10062",
+      "scheme": "arxiv",
+      "relation": "cites"
+    },
+    {
+      "identifier": "10.1103/PhysRevB.105.125101",
+      "scheme": "doi",
+      "relation": "cites"
+    }
+  ],
+  "license": "MIT"
+}

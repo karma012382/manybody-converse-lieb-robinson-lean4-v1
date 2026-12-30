@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: Please cite this software and its accompanying manuscript when using the results or formal proofs.
+title: "Converse Lieb–Robinson Theorems, Exact Multichannel Propagation, and Sharp Body-Size Velocity Scaling"
+type: software
+authors:
+  - family-names: Kim
+    given-names: Kangsu
+    affiliation: "KΛRMA Research"
+    orcid: "https://orcid.org/0009-0003-3133-8151"
+    email: "KARMA082@proton.me"
+version: 1.0.0
+date-released: '2026-12-30'
+doi: 10.5281/zenodo.25779375
+repository-code: https://github.com/karma012382/manybody-converse-lieb-robinson-lean4-v1
+license: MIT
+keywords:
+  - Lieb-Robinson bounds
+  - converse Lieb-Robinson theorem
+  - quantum many-body dynamics
+  - operator growth
+  - Ky Fan norm
+  - spectrahedron extreme point
+  - Lean 4
+abstract: >-
+  We establish sharp two-way (converse) Lieb–Robinson characterizations and
+  optimal velocity scaling for finite quantum dynamics on arbitrary finite
+  metric spaces. For many-body systems, we prove an exact equivalence between
+  interaction diameter at most R together with cut quotient norm 2 J_cut(H) <= c
+  and common local-unitary error d_S(U) <= c t (with ancilla dimension
+  dim E = d_{S^c}, proved via a complex Hermitian extreme-point rank bound on
+  bipartite partial-trace fibers) combined with factorial localization bounds.
+  For fixed local qubit dimension 2 and per-site interaction sum at most J,
+  unbounded body size allows arbitrarily fast signal transmission both
+  time-dependently (T < 3 pi / (4 J)) and statically (T = pi sqrt(m) / (2 J)),
+  and dropping positivity allows O(log m / J) transmission, whereas bounding
+  interaction size |Z| <= b yields sharp two-sided linear velocity scaling
+  Theta(b J R). For single-particle multichannel dynamics governed by the
+  Ky Fan q-norm cut budget J_q, we prove an exact two-way arsinh inequality
+  and determine the optimal uniform exponential rate
+  b_*(lambda) = (J_q / q) sinh(lambda R). The core spectral, extreme-point
+  rank, and analytic inequalities are formalized in Lean 4.37.1 with Mathlib
+  v4.37.1.
+
+
+  AI-Assistance Disclosure
+
+
+  This preprint has not been peer reviewed. Large language models (Claude Opus,
+  Gemini, and GPT/Codex) were used in proof search, exact-integer verification,
+  Lean 4 formalization, and drafting. KΛRMA Research directed the research, set
+  the verification standards, reviewed all results, and takes full
+  responsibility for the content.

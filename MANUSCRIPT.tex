@@ -1,0 +1,608 @@
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[section]{placeins}
+\usepackage[hidelinks,pdfencoding=auto,psdextra]{hyperref}
+\hypersetup{
+  pdftitle={Converse Lieb-Robinson Theorems, Exact Multichannel Propagation, and Sharp Body-Size Velocity Scaling},
+  pdfauthor={Kangsu Kim (K\textLambda RMA Research)}
+}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\UU}{\mathcal{U}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{Converse Lieb--Robinson Theorems, Exact Multichannel Propagation, and Sharp Body-Size Velocity Scaling}
+\author{Kangsu Kim\\
+\small K$\Lambda$RMA Research \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0003-3133-8151}{0009-0003-3133-8151} \quad $\cdot$ \quad \texttt{KARMA082@proton.me}}
+\date{30 December 2026 \quad $\cdot$ \quad Version 1.0.0 \quad $\cdot$ \quad DOI: \href{https://doi.org/10.5281/zenodo.25779375}{10.5281/zenodo.25779375}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish sharp two-way (converse) Lieb--Robinson characterizations, exact multichannel propagation inequalities, and optimal body-size velocity scaling for finite quantum dynamics on arbitrary finite metric spaces $(\Lambda, d)$.
+
+First, for time-dependent many-body Hamiltonians $H(t)$ on $\HH_\Lambda = \bigotimes_{x \in \Lambda} \HH_x$, we introduce the cut quotient norm $J_{\mathrm{cut}}(H) = \sup_S \inf_{K = K^* \in \A_S,\, L = L^* \in \A_{S^c}} \|H - K - L\|$ and prove an exact equivalence between exact-support interaction diameter at most $R$ together with $2 J_{\mathrm{cut}}(H) \le c$ and the observable propagation pair consisting of the ancilla-assisted common local-unitary error $d_S(U) \le c t$ and factorial localization $\delta_{S_{m-1}}((U \otimes \id_E) X) \le \|X\| (c t)^m / m!$ for all $m \ge 2$ (Theorem~\ref{thm:converse}). Only $d_S(U)$ and the $m = 2$ initial slope are required for the converse, and every leading Taylor coefficient $(2J)^m / m!$ is attained by an explicit Pauli chain under the forward-cut budget. In the exact first-order commutator identity underlying the converse, we prove that ancilla dimension $\dim E = d_{S^c}$ suffices by replacing an arbitrary dual maximizer with extreme points on the fixed-marginal partial-trace fiber and applying a complex Hermitian spectrahedral rank bound ($r^2 \le d_{S^c}^2 \implies r \le d_{S^c}$), complemented by an explicit $3 \times 2$ rank-$5$ dual maximizer demonstrating why extreme-point reduction is needed.
+
+Second, we show that fixing the local Hilbert space dimension at $2$ and imposing the per-site budget $\sup_x \sum_{Z \ni x} \|h_Z(t)\| \le J$ does not enforce any finite size-uniform velocity when interaction body size is unrestricted: row--column stabilizer grids transmit a single-qubit signal across distance $m R$ in time $T < 3\pi / (4J)$ with time-dependent control and in time $T = \pi \sqrt{m} / (2J)$ with a static spin-$m/2$ Hamiltonian (Theorem~\ref{thm:infvel}), while relaxing positivity to unital adjoint-preserving local generators permits transmission in time $O(\log m / J)$. Imposing interaction body size $|Z| \le b$ restores a linear light cone with sharp two-sided optimal velocity scaling $\frac{4 \lfloor b/2 \rfloor}{\pi} J R \le v_{\mathrm{opt}}(b) \le 2 e b J R$, hence $v_{\mathrm{opt}}(b) = \Theta(b J R)$ (Theorem~\ref{thm:body}).
+
+Third, for single-particle $q$-channel propagation on $\bigoplus_{x \in \Lambda} \HH_x$ with Ky Fan $q$-norm cut budget $\beta_q(H) = \max_D \|P_{D^c} H P_D\|_{(q)} \le J_q$, we prove an exact two-way inequality $\sum_{i=1}^q \arsinh(m_i \sinh(k\mu)) \le J_q t \sinh\mu$ (Theorem~\ref{thm:multichannel}), derive sharp multichannel geometric-mean and coherent relative-entropy bounds, and establish the optimal size-uniform exponential rate $b_*(\lambda) = (J_q / q) \sinh(\lambda R)$ (Theorem~\ref{thm:optrate}). To our knowledge, the exact cut-quotient converse theorem with extreme-point ancilla reduction, the sharp $\Theta(b J R)$ body-size velocity scaling at fixed local qubit dimension, and the two-way multichannel $\arsinh$ theorem with optimal rate $(J_q / q)\sinh(\lambda R)$ have not previously been established in this form.
+
+The declarations in Table~\ref{tab:lean} are formalized in Lean~4.37.1 with Mathlib~v4.37.1 (tag \texttt{v4.37.1}, commit \texttt{58f6e1ab}) and depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; \texttt{verify.py} checks the finite computations in exact arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+Since the foundational work of Lieb and Robinson~\cite{LR72}, finite group velocity bounds have served as a cornerstone of quantum many-body physics and quantum information, governing correlation decay, topological order, and simulation complexity~\cite{NS06,CLY23}. Modern commutator-graph techniques eliminate explicit local-dimension factors and tighten constants for locally interacting spin models~\cite{WH20,CL21}. In the converse direction, Ranard, Walter, and Witteveen~\cite{RWW22} proved a finite-time converse to Lieb--Robinson bounds in one spatial dimension: an approximately locality-preserving unitary with vanishing GNVW index is generated by a quasi-local time-dependent Hamiltonian in constant time. Wilming and Werner~\cite{WW22} showed that Lieb--Robinson bounds for single-site observables imply locality of the interactions.
+
+This paper addresses three structural questions complementary to~\cite{RWW22,WH20,CL21,CLY23} on arbitrary finite metric spaces $(\Lambda, d)$:
+\begin{enumerate}
+  \item \emph{Exact differential converse and intrinsic cut norm.} What single Hamiltonian quantity is recovered \emph{exactly}---with matching forward and converse constants---by observable localization bounds? We show that the intrinsic cut quotient norm $J_{\mathrm{cut}}(H)$ is invariant under splitting or cancelling cross-cut terms, and that $2 J_{\mathrm{cut}}(H) \le c$ together with exact-support diameter $\le R$ is equivalent to the ancilla-assisted common local-unitary error $d_S(U) \le c t$ combined with factorial localization $\delta_{S_{m-1}}((U \otimes \id_E) X) \le \|X\| (c t)^m / m!$ for $m \ge 2$ (Theorem~\ref{thm:converse}). The underlying first-order commutator identity relates $d_S(U)$ to commutant distance~\cite{Sta70,Chr82}; we prove that ancilla dimension $\dim E = d_{S^c}$ suffices via a complex Hermitian extreme-point rank bound~\cite{Cho75,Pat98} on bipartite partial-trace fibers (Lemmas~\ref{lem:extrank}--\ref{lem:firstorder}), accompanied by a $3 \times 2$ rank-$5$ dual maximizer demonstrating why extreme-point reduction is necessary (Remark~\ref{rem:rank5}).
+  \item \emph{Per-site budgets versus interaction body size.} A per-site norm sum $\sup_x \sum_{Z \ni x} \|h_Z\| \le J$ is frequently compared with cut or degree-weighted budgets. We show that even at fixed local Hilbert dimension $2$ (qubits), unrestricted interaction size $|Z|$ drives the maximum velocity to $+\infty$ under both time-dependent control ($T < 3\pi / (4J)$) and static engineered spin-$m/2$ chains~\cite{CDEL04} ($T = \pi \sqrt{m} / (2J)$; Theorem~\ref{thm:infvel}). Bounding interaction size by $|Z| \le b$ restores a linear light cone via $\kappa = \esssup_t \sup_x \sum_{Z \ni x} |Z|\,\|h_Z(t)\|$ and fixes the optimal velocity up to a universal constant factor: $v_{\mathrm{opt}}(b) = \Theta(b J R)$ (Theorem~\ref{thm:body}).
+  \item \emph{Exact multichannel single-particle propagation.} For single-particle propagation across $q$ orthogonal channels, repeating a single-channel operator-norm bound $q$ times loses the distinction between cut singular-value spectra such as $(4,3)$ and $(4,4)$. Combining Ky Fan variational support~\cite{Fan51,OW92}, compound-matrix volume growth~\cite{Dal24}, and an exact two-endpoint CS compression yields a two-way $\arsinh$ theorem governed by the Ky Fan $q$-norm cut budget $J_q$ (Theorem~\ref{thm:multichannel}) and determines the sharp size-uniform exponential rate $b_*(\lambda) = (J_q / q)\sinh(\lambda R)$ (Theorem~\ref{thm:optrate}).
+\end{enumerate}
+
+Section~\ref{sec:converse} establishes the extreme-point ancilla reduction, the many-body converse theorem, and factorial sharpness. Section~\ref{sec:velocity} presents the velocity-divergence counterexamples, hypothesis removals, and the $\Theta(b J R)$ velocity theorem. Section~\ref{sec:multichannel} proves the single-particle multichannel $\arsinh$ theorem, relative-entropy bounds, and optimal rate $b_*(\lambda)$. Section~\ref{sec:formal} summarizes the Lean~4 formalization and exact-arithmetic verification scope.
+
+\section{Many-Body Converse Lieb--Robinson Theorem and Extreme-Point Ancilla Reduction}\label{sec:converse}
+
+\subsection{Setting and Intrinsic Cut Quotient Norm}
+
+Let $(\Lambda, d)$ be a finite metric space, with a finite-dimensional complex Hilbert space $\HH_x$ ($\dim \HH_x = d_x \ge 1$) at each site $x \in \Lambda$. For $S \subseteq \Lambda$, write $\HH_S = \bigotimes_{x \in S} \HH_x$ of dimension $d_S = \prod_{x \in S} d_x$ (with $\HH_\varnothing = \C$, $d_\varnothing = 1$), $\HH_\Lambda = \HH_S \otimes \HH_{S^c}$, and $\A_S = \B(\HH_S) \otimes I_{S^c} \subseteq \B(\HH_\Lambda)$ (with $\A_\varnothing = \C I$). For $R > 0$ and $j \ge 0$, set $S_j = \{x \in \Lambda : d(x, S) \le j R\}$. Throughout, $\|\cdot\|$ denotes the operator (spectral) norm and $\|\cdot\|_1$ the trace norm.
+
+Let $t \mapsto H(t) \in \B(\HH_\Lambda)$ be a bounded measurable (or piecewise continuous, right-continuous) family of Hermitian Hamiltonians, and let $U(b, a)$ be the time-ordered automorphism family on $\B(\HH_\Lambda)$ solving
+\[
+  \partial_b U(b, a)(X) = \mathcal{L}_b\big(U(b, a)(X)\big) = i [H(b), U(b, a)(X)], \qquad U(a, a) = \id,
+\]
+explicitly $U(b, a)(X) = v(b, a) X v(b, a)^*$ where $\partial_b v(b, a) = i H(b) v(b, a)$ and $v(a, a) = I$. This convention coincides identically with $e^{i t H} X e^{-i t H}$ for static Hamiltonians and is equivalent to the backward Heisenberg automorphism $u(b, a)^* X u(b, a)$ (for $\partial_b u = -i H u$) under time reversal $s \mapsto a + b - s$. For bounded measurable $H$, all instantaneous conditions below hold at almost every time (at Lebesgue points of $H$).
+
+Choosing at each site $x \in \Lambda$ an orthonormal basis consisting of $I_x$ and traceless Hermitian operators $\{B_{x,\alpha}\}_{\alpha=1}^{d_x^2 - 1}$ yields the unique \emph{exact-support} decomposition $H(t) = \sum_{Z \subseteq \Lambda} h_Z(t)$, where each $h_Z(t)$ is a linear combination of tensor products having a traceless factor on every $x \in Z$ and the identity on $\Lambda \setminus Z$. We say $H(t)$ has exact-support diameter at most $R$ if $h_Z(t) = 0$ whenever $\diam(Z) > R$.
+
+Define the \emph{cut quotient norm} of a Hermitian operator $H \in \B(\HH_\Lambda)$ by
+\[
+  J_{\mathrm{cut}}(H) := \sup_{S \subseteq \Lambda} \min_{\substack{K = K^* \in \A_S \\ L = L^* \in \A_{S^c}}} \|H - K - L\|.
+\]
+If $H = \sum_Z h_Z$ has cross-cut norm sum $\sum_{Z \cap S \ne \varnothing,\, Z \cap S^c \ne \varnothing} \|h_Z\| \le J$ across every cut $S$, then $J_{\mathrm{cut}}(H) \le J$; conversely, $J_{\mathrm{cut}}(H)$ depends only on the total operator $H$ and is invariant under splitting or cancelling cross-cut terms.
+
+Attach a finite-dimensional ancilla Hilbert space $E$ to $S$ evolving trivially under $U \otimes \id_E$. For any automorphism $U$ on $\B(\HH_\Lambda)$ and $D \subseteq \Lambda$, define the \emph{common local-unitary approximation error} and \emph{local-algebra distance} by
+\begin{align*}
+  d_S(U) &:= \inf_{W \in \UU(\A_S)} \sup_{\substack{X \in \A_S \otimes \B(E) \\ \|X\| \le 1}} \big\| (U \otimes \id_E)(X) - (W \otimes I_E) X (W^* \otimes I_E) \big\|, \\
+  \delta_D(Y) &:= \inf_{Z \in \A_D \otimes \B(E)} \|Y - Z\| \qquad \big(Y \in \B(\HH_\Lambda) \otimes \B(E)\big).
+\end{align*}
+
+\subsection{Complex Hermitian Extreme-Point Rank Bound and Ancilla Dimension}
+
+For a fixed density operator $\tau \in \B(\HH_{S^c})$ ($\tau \succeq 0$, $\Tr(\tau) = 1$), consider the compact convex partial-trace fiber
+\[
+  \FF_\tau := \big\{ \omega \in \B(\HH_S \otimes \HH_{S^c}) : \omega \succeq 0,\ \Tr_S(\omega) = \tau \big\}.
+\]
+
+\begin{lemma}[Extreme-point rank bound on partial-trace fibers]\label{lem:extrank}
+Every extreme point $\omega^*$ of $\FF_\tau$ satisfies
+\[
+  \rank(\omega^*) \le \rank(\tau) \le d_{S^c}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $r = \rank(\omega^*)$ and $r_\tau = \rank(\tau) \le d_{S^c}$. Factor $\omega^* = B B^*$ where $B : \C^r \to \HH_S \otimes \HH_{S^c}$ has full column rank $r$. Since $\omega^* \succeq 0$ and $\Tr_S(\omega^*) = \tau$, every column of $B$ lies in $\HH_S \otimes \ran(\tau)$. Let $\HH_{\mathrm{sa}}(\C^r)$ and $\HH_{\mathrm{sa}}(\ran\tau)$ denote the real vector spaces of Hermitian operators on $\C^r$ and $\ran(\tau)$, of real dimensions $r^2$ and $r_\tau^2$ respectively (\texttt{ManybodyConverse.finrank\_hermitianSubspace}). Define the $\R$-linear map
+\[
+  \Phi : \HH_{\mathrm{sa}}(\C^r) \to \HH_{\mathrm{sa}}(\ran\tau), \qquad \Phi(M) := \Tr_S(B M B^*).
+\]
+Suppose $M \in \ker \Phi$. Choose $\varepsilon > 0$ small enough that $I_r \pm \varepsilon M \succeq 0$ (for example $\varepsilon = (\sum_{i,j} |M_{ij}| + 1)^{-1}$). Setting $\Delta := B M B^*$ and $\omega_\pm := B(I_r \pm \varepsilon M) B^* = \omega^* \pm \varepsilon \Delta$, we obtain $\omega_\pm \succeq 0$, $\Tr_S(\omega_\pm) = \tau \pm \varepsilon \Phi(M) = \tau$, and $\omega^* = \frac{1}{2}(\omega_+ + \omega_-)$. By extremality of $\omega^*$ in $\FF_\tau$, $\omega_+ = \omega_-$, hence $\Delta = B M B^* = 0$. Since $B$ has injective columns, $B^*$ is surjective, so $B M B^* = 0$ forces $M = 0$. Therefore $\Phi$ is injective, whence
+\[
+  r^2 = \dim_\R \HH_{\mathrm{sa}}(\C^r) \le \dim_\R \HH_{\mathrm{sa}}(\ran\tau) = r_\tau^2 \le d_{S^c}^2,
+\]
+and thus $r \le r_\tau \le d_{S^c}$. (This is the complex Hermitian form of the Choi~\cite{Cho75} and Pataki~\cite{Pat98} extreme-point rank bounds; see \texttt{ManybodyConverse.extremePoint\_rank\_le}.)
+\end{proof}
+
+\begin{lemma}[Exact first-order commutator quotient identity]\label{lem:firstorder}
+For every Hermitian $A \in \B(\HH_S \otimes \HH_{S^c})$ and every finite-dimensional ancilla $E$ with $\dim E \ge d_{S^c}$ (in particular $\dim E = d_{S^c}$ or $\dim E = d_S d_{S^c}$),
+\begin{equation}\label{eq:firstorder}
+  \sup_{\substack{X \in \A_S \otimes \B(E) \\ \|X\| \le 1}} \|[A \otimes I_E, X]\|
+  = \sup_{V \in \UU(\HH_S \otimes E)} \|[A \otimes I_E, V \otimes I_{S^c}]\|
+  = 2 \min_{L = L^* \in \A_{S^c}} \|A - L\|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $L = L^* \in \A_{S^c}$ and $X \in \A_S \otimes \B(E)$ with $\|X\| \le 1$, $[L \otimes I_E, X] = 0$, so $\|[A \otimes I_E, X]\| = \|[(A - L) \otimes I_E, X]\| \le 2 \|A - L\|$. This proves the upper bound.
+
+For the lower bound, set $\delta := \min_{L = L^* \in \A_{S^c}} \|A - L\|$. Assume $\delta > 0$ (the case $\delta = 0$ is immediate). Equip the real space $\mathcal{M}_{\mathrm{sa}}$ of Hermitian operators on $\HH_S \otimes \HH_{S^c}$ with the operator norm; its dual under the trace pairing $\langle Z, B \rangle = \Tr(Z B)$ is $(\mathcal{M}_{\mathrm{sa}}, \|\cdot\|_1)$, and the annihilator of the Hermitian subspace of $\A_{S^c}$ is $\{Z \in \mathcal{M}_{\mathrm{sa}} : \Tr_S(Z) = 0\}$. By finite-dimensional Hahn--Banach duality, there exists $Z = Z^*$ with $\|Z\|_1 = 1$, $\Tr_S(Z) = 0$, and $\Tr(Z A) = \delta$.
+
+Split $Z = Z_+ - Z_-$ with $Z_\pm \succeq 0$ and $Z_+ Z_- = 0$. Since $\Tr_S(Z_+) = \Tr_S(Z_-)$ and $\Tr(Z_+) + \Tr(Z_-) = \|Z\|_1 = 1$, we have $\Tr(Z_+) = \Tr(Z_-) = 1/2$. Set $\rho := 2 Z_+$, $\sigma := 2 Z_-$, and $\tau := \Tr_S(\rho) = \Tr_S(\sigma)$. Then $\rho, \sigma \in \FF_\tau$ and $\Tr((\rho - \sigma) A) = 2\delta$.
+
+If $\dim E = d_S d_{S^c}$, $\rho$ and $\sigma$ can be purified directly without rank reduction because $\rank(\rho), \rank(\sigma) \le d_S d_{S^c}$. To obtain the sharp dimension $\dim E = d_{S^c}$, observe that for every $\omega, \omega' \in \FF_\tau$, the Hermitian operator $Z' := \frac{1}{2}(\omega - \omega')$ satisfies $\Tr_S(Z') = 0$ and $\|Z'\|_1 \le \frac{1}{2}(\|\omega\|_1 + \|\omega'\|_1) = 1$, hence $\Tr((\omega - \omega') A) = 2 \Tr(Z' A) \le 2\delta$. Since $\FF_\tau$ is compact and convex in finite dimensions, the linear functional $\omega \mapsto \Tr(\omega A)$ attains its maximum at an extreme point $\rho^* \in \ext(\FF_\tau)$ and its minimum at an extreme point $\sigma^* \in \ext(\FF_\tau)$, giving
+\[
+  2\delta = \Tr((\rho - \sigma) A) \le \Tr((\rho^* - \sigma^*) A) \le 2\delta,
+\]
+so $\Tr((\rho^* - \sigma^*) A) = 2\delta$. By Lemma~\ref{lem:extrank}, $\rank(\rho^*) \le d_{S^c} \le \dim E$ and $\rank(\sigma^*) \le d_{S^c} \le \dim E$.
+
+Hence $\rho^*$ and $\sigma^*$ admit purifications $|\psi_{\rho^*}\rangle, |\psi_{\sigma^*}\rangle \in (\HH_S \otimes E) \otimes \HH_{S^c}$ with $\Tr_E(|\psi_{\rho^*}\rangle\langle\psi_{\rho^*}|) = \rho^*$ and $\Tr_E(|\psi_{\sigma^*}\rangle\langle\psi_{\sigma^*}|) = \sigma^*$. Their marginals on $\HH_{S^c}$ both equal $\tau$, so by Schmidt decomposition across $(\HH_S \otimes E) \otimes \HH_{S^c}$ there exists a unitary $V \in \UU(\HH_S \otimes E)$ such that $(V \otimes I_{S^c}) |\psi_{\rho^*}\rangle = |\psi_{\sigma^*}\rangle$. Setting $\tilde{V} := V \otimes I_{S^c} \in \A_S \otimes \B(E)$ (which has $\|\tilde{V}\| = 1$) and using $\tilde{V}^*[\tilde{V}, A \otimes I_E] = (A \otimes I_E) - \tilde{V}^*(A \otimes I_E)\tilde{V}$ (\texttt{ManybodyConverse.commutator\_unitary\_lower}),
+\begin{align*}
+  2\delta &= \Tr\big((\rho^* - \sigma^*) A\big) \\
+  &= \langle \psi_{\rho^*} | (A \otimes I_E) | \psi_{\rho^*} \rangle - \langle \psi_{\sigma^*} | (A \otimes I_E) | \psi_{\sigma^*} \rangle \\
+  &= \langle \psi_{\rho^*} | \tilde{V}^* [\tilde{V}, A \otimes I_E] | \psi_{\rho^*} \rangle \le \|[A \otimes I_E, \tilde{V}]\|,
+\end{align*}
+matching the upper bound and establishing~\eqref{eq:firstorder}.
+\end{proof}
+
+\begin{remark}[Necessity of extreme-point reduction for $\dim E = d_{S^c}$]\label{rem:rank5}
+An arbitrary optimal Hahn--Banach separator $Z$ in Lemma~\ref{lem:firstorder} need not satisfy $\rank(Z_+) \le d_{S^c}$, so purifying $\rho = 2 Z_+$ directly inside an ancilla $E$ of dimension $d_{S^c}$ fails in general. Concretely, take $d_S = 3$, $d_{S^c} = 2$, $|v\rangle = \frac{1}{\sqrt{2}}(|0,0\rangle + |1,1\rangle) \in \C^3 \otimes \C^2$, and $A = -|v\rangle\langle v|$. With $L = -\frac{1}{2} I_6 \in \A_{S^c}$ we have $(A - L)^2 = \frac{1}{4} I_6$, hence $\|A - L\| = 1/2$. The separator
+\[
+  Z_0 := \frac{1}{10} I_6 - \frac{3}{5} |v\rangle\langle v|
+  = \frac{1}{10}(I_6 - |v\rangle\langle v|) - \frac{1}{2} |v\rangle\langle v|
+\]
+satisfies $\Tr_S(Z_0) = 0$, $\|Z_0\|_1 = 1$, and $\Tr(Z_0 A) = 1/2 = \min_{L \in \A_{S^c}} \|A - L\|$, so $Z_0$ is an optimal dual separator, yet $\rho = 2(Z_0)_+ = \frac{1}{5}(I_6 - |v\rangle\langle v|)$ has $\rank(\rho) = 5 > 2 = d_{S^c}$ (\texttt{ManybodyConverse.bipartite\_rank5\_separator}). Replacing $\rho$ on the fiber $\tau = \frac{1}{2} I_2$ by the extreme point $\rho^* = |w\rangle\langle w|$ with $|w\rangle = \frac{1}{\sqrt{2}}(|2,0\rangle + |0,1\rangle)$ drops the rank to $1 \le d_{S^c}$ while preserving $\Tr_S(\rho^*) = \tau$ and $\Tr((\rho^* - |v\rangle\langle v|) A) = 1 = 2\delta$; the local cyclic shift $V \in \UU(\C^3)$ sending $|0\rangle \mapsto |2\rangle \mapsto |1\rangle \mapsto |0\rangle$ then maps $|v\rangle \mapsto |w\rangle$ and attains $\|[A, V \otimes I_2]\| = 1 = 2\delta$ (verified in exact rational arithmetic in \texttt{verify.py}).
+\end{remark}
+
+\subsection{Many-Body Converse Lieb--Robinson Theorem}
+
+\begin{theorem}[Many-body converse Lieb--Robinson theorem]\label{thm:converse}
+Let $(\Lambda, d)$ be a finite metric space, $R > 0$, $c \ge 0$, and let $t \mapsto H(t)$ be bounded measurable (or piecewise continuous, right-continuous) with time-ordered propagator $U(b, a)$. Fix an ancilla $E$ with $\dim E \ge \max_{S \subseteq \Lambda} d_{S^c}$ (for instance $\dim E = d_{S^c}$ per cut $S$, or a single ancilla of dimension $d_\Lambda$). The following two conditions are equivalent:
+\begin{enumerate}
+  \item For almost every $a$ (every $a$ in the right-continuous case), $H(a)$ has exact-support diameter at most $R$ and $2 J_{\mathrm{cut}}(H(a)) \le c$.
+  \item For all $S \subseteq \Lambda$, initial times $a$, and $t \ge 0$, setting $U = U(a + t, a)$,
+  \begin{equation}\label{eq:factorial}
+    d_S(U) \le c t \qquad \text{and} \qquad
+    \delta_{S_{m-1}}\big((U \otimes \id_E) X\big) \le \|X\| \frac{(c t)^m}{m!}
+    \quad (\forall X \in \A_S \otimes \B(E),\ \forall m \ge 2).
+  \end{equation}
+\end{enumerate}
+Moreover, \eqref{eq:factorial} also holds for $m = 1$, the optimal common constant is $c_* = 2 \esssup_a J_{\mathrm{cut}}(H(a))$, and the converse (2)~$\implies$~(1) requires only $d_S(U) \le c t$ together with the $m = 2$ initial slope on single-site sets $S = \{x\}$.
+\end{theorem}
+
+\begin{proof}
+\emph{Converse (2) $\implies$ (1).} Fix a Lebesgue point $a$ of $t \mapsto H(t)$ (every $a$ in the right-continuous case). Since $\|H(s)\| \le M$ almost everywhere, the iterated integral expansion gives $U(a + t, a)(X) = X + i t [H(a), X] + o(t)$ as $t \downarrow 0$, uniformly over $\|X\| \le 1$.
+
+Fix $S \subseteq \Lambda$. For $t > 0$, choose $W_t = W_{S,t} \otimes I_{S^c} \in \UU(\A_S)$ achieving $d_S(U(a+t, a))$ up to $t^2$. For every $X \in \A_S$ with $\|X\| \le 1$,
+\[
+  \|W_t X W_t^* - X\| \le \|W_t X W_t^* - U(a+t, a)(X)\| + \|U(a+t, a)(X) - X\| = O(t).
+\]
+Let $e^{i\theta_1}, \dots, e^{i\theta_{d_S}}$ be the eigenvalues of $W_{S,t}$ with orthonormal eigenvectors $|u_1\rangle, \dots, |u_{d_S}\rangle$. Testing $X_{jk} = |u_j\rangle\langle u_k| \otimes I_{S^c}$ gives $|e^{i(\theta_j - \theta_k)} - 1| = \|W_t X_{jk} W_t^* - X_{jk}\| = O(t)$ uniformly in $j, k$. Removing the global phase $e^{i\theta_1}$ replaces $W_t$ by $\widetilde{W}_t = e^{-i\theta_1} W_t$ without altering conjugation, placing every eigenvalue of $\widetilde{W}_t$ within $O(t)$ of $1$. For all sufficiently small $t > 0$, the principal logarithm therefore defines Hermitian $K_t \in \A_S$ with $\|K_t\| = O(1)$ and $\widetilde{W}_t = \exp(i t K_t)$. Then $\widetilde{W}_t X \widetilde{W}_t^* = X + i t [K_t, X] + O(t^2)$ uniformly in $\|X\| \le 1$, so
+\[
+  (U(a+t, a) \otimes \id_E)(X) - (\widetilde{W}_t \otimes I_E) X (\widetilde{W}_t^* \otimes I_E)
+  = i t \big[(H(a) - K_t) \otimes I_E, X\big] + o(t).
+\]
+Passing to a convergent subsequence $K_{t_n} \to K = K^* \in \A_S$ as $t_n \downarrow 0$ and applying Lemma~\ref{lem:firstorder} yields
+\[
+  2 \min_{L = L^* \in \A_{S^c}} \|H(a) - K - L\|
+  = \sup_{\substack{X \in \A_S \otimes \B(E) \\ \|X\| \le 1}} \big\|[(H(a) - K) \otimes I_E, X]\big\|
+  \le \liminf_{t \downarrow 0} \frac{d_S(U(a+t, a))}{t} \le c.
+\]
+Taking $W = \exp(i t K)$ yields the matching upper limit, establishing
+\[
+  \lim_{t \downarrow 0} \frac{d_S(U(a+t, a))}{t}
+  = 2 \min_{\substack{K = K^* \in \A_S \\ L = L^* \in \A_{S^c}}} \|H(a) - K - L\|.
+\]
+Taking the supremum over $S \subseteq \Lambda$ yields $2 J_{\mathrm{cut}}(H(a)) \le c$.
+
+Next, let $S = \{x\}$ and $X \in \A_x$. Because $X \in \A_{S_1}$ and $\delta_{S_1}$ is a quotient seminorm vanishing on $\A_{S_1}$, the $m = 2$ bound yields
+\[
+  t\,\delta_{S_1}([H(a), X]) + o(t)
+  = \delta_{S_1}\big(X + i t [H(a), X] + o(t)\big)
+  = \delta_{S_1}(U(a+t, a) X) \le \|X\| \frac{(c t)^2}{2}.
+\]
+Dividing by $t$ and letting $t \downarrow 0$ gives $[H(a), X] \in \A_{S_1}$ for all $X \in \A_x$. Expand $H(a)$ in the site-product basis of identities and traceless Hermitian operators. If $d(x, y) > R$, then $y \notin S_1$. For every basis tensor $P_{\Lambda \setminus \{x\}}$ on $\Lambda \setminus \{x\}$ with a traceless factor at $y$, its coefficient $C_x \in \B(\HH_x)$ in $H(a)$ must satisfy $[C_x, X] = 0$ for all $X \in \B(\HH_x)$, forcing $C_x \in \C I_x$, so its traceless part vanishes. Hence $h_Z(a) = 0$ whenever $x, y \in Z$ with $d(x, y) > R$, proving $\diam(Z) \le R$ (cf.~\cite{WW22}).
+
+\emph{Forward (1) $\implies$ (2).} Fix $\epsilon > 0$. For each $D \subseteq \Lambda$, pick a measurable selection $s \mapsto (K_D(s), L_D(s)) \in \A_D \times \A_{D^c}$ of Hermitian pairs (for example the first pair in a fixed enumeration of rational-coefficient Hermitian pairs) satisfying $\|V_D(s)\| \le J_{\mathrm{cut}}(H(s)) + \epsilon$ where $V_D(s) = H(s) - K_D(s) - L_D(s)$. Shifting scalars so that $\Tr(K_D(s)) = 0$ leaves $K_D + L_D$ unchanged; applying the normalized conditional expectation $\mathbb{E}_D(B) = d_{D^c}^{-1} \Tr_{D^c}(B) \otimes I_{D^c}$ (an operator-norm contraction) and the normalized trace $\tau_{\mathrm{tr}}(B) = d_\Lambda^{-1} \Tr(B)$ gives $K_D = \mathbb{E}_D(H - V_D) - \tau_{\mathrm{tr}}(H - V_D) I$, so $\|K_D(s)\| \le 2(\|H(s)\| + \|V_D(s)\|)$ is bounded measurable.
+
+Let $W_D(b, a)$ be the automorphism family generated by $K_D(s)$ alone, which preserves $\A_D \otimes \B(E)$. For $D = S_j$ and $D' = S_{j+1}$, differentiating $s \mapsto (U(b, s) \otimes \id_E)(W_D(s, a) \otimes \id_E)(Y)$ for $Y \in \A_D \otimes \B(E)$ yields the Duhamel identity
+\[
+  (U(b, a) \otimes \id_E) Y
+  = (W_D(b, a) \otimes \id_E) Y
+  + \int_a^b (U(b, s) \otimes \id_E)\Big(i \big[V_D(s) \otimes I_E, (W_D(s, a) \otimes \id_E) Y\big]\Big)\,ds,
+\]
+using $[L_D(s) \otimes I_E, (W_D(s, a) \otimes \id_E) Y] = 0$. Since $H(s)$ has exact-support diameter at most $R$ and $K_D(s) \in \A_D$, the commutator lies in $\A_{D'} \otimes \B(E)$ and has norm at most $2 \|V_D(s)\| \|Y\| \le (c + 2\epsilon) \|Y\|$. At $m = 1$ with $D = S$, this yields $d_S(U(b, a)) \le (c + 2\epsilon)(b - a)$ and $\delta_S((U(b, a) \otimes \id_E) X) \le \|X\| (c + 2\epsilon)(b - a)$. Iterating $m$ times along $D_0 = S, D_1 = S_1, \dots, D_{m-1} = S_{m-1}$ places the first $m$ terms in $\A_{S_{m-1}} \otimes \B(E)$ and leaves an $m$-fold integral over the simplex $a \le s_1 \le \cdots \le s_m \le b$ of volume $(b - a)^m / m!$ with integrand norm at most $(c + 2\epsilon)^m \|X\|$. Letting $\epsilon \downarrow 0$ yields~\eqref{eq:factorial}. If $c = c(s)$ varies with time, $c t$ is replaced by $\int_a^{a+t} c(s)\,ds$.
+\end{proof}
+
+\subsection{Factorial Sharpness versus Long-Time Velocity}
+
+\begin{proposition}[Commutator corollary and sharp leading Taylor coefficients]\label{prop:factorial}
+Under condition~(1) of Theorem~\ref{thm:converse} with $J_{\mathrm{cut}}(H) \le J$, every $X \in \A_S$ and $Y \in \A_B$ with $d(S, B) > (m - 1) R$ satisfy
+\[
+  \frac{\|[U(a + t, a) X, Y]\|}{2 \|X\| \|Y\|} \le \min\!\left(1, \frac{(2 J t)^m}{m!}\right).
+\]
+For every $m \ge 1$, the leading Taylor coefficient $(2J)^m / m!$ is attained, under the forward-cut budget $\min_{K,L} \|H - K - L\| \le J$ across $S_0, \dots, S_{m-1}$, by the $(m+1)$-qubit chain at spacing $R$ with $H = \sum_{j=0}^{m-1} J Z_j X_{j+1}$, $X = X_0$, and $Y = Z_m$.
+\end{proposition}
+
+\begin{proof}
+Since $B \cap S_{m-1} = \varnothing$, $Y$ commutes with every $W \in \A_{S_{m-1}}$, so $\|[U X, Y]\| = \|[U X - W, Y]\| \le 2 \|U X - W\| \|Y\|$; taking the infimum over $W$ gives the bound via Theorem~\ref{thm:converse} (needing only the forward cuts $S_0, \dots, S_{m-1}$). On $H = \sum_{j=0}^{m-1} J Z_j X_{j+1}$, each forward cut $S_j = \{0, \dots, j\}$ is crossed by a single term of norm $J$. In $\ad_{i H}^m(X_0)$, the unique ordering reaching site $m$ is $0, 1, \dots, m - 1$; each step multiplies the norm by $2J$, yielding $(-1)^m (2J)^m Y_0 \cdots Y_{m-1} X_m$, which anticommutes with $Z_m$ and gives normalized commutator $(2J)^m$ (verified symbolically for $m = 1, \dots, 5$ in \texttt{verify.py}). For $m = 1$ on two sites, the constant $2J$ cannot be reduced even when all arbitrary cuts are simultaneously budgeted.
+\end{proof}
+
+\begin{remark}[Long-time exponential velocity comparison]
+Converting $\frac{(2 J t)^m}{m!} \le \exp(-\mu m + 2 J t e^\mu)$ (\texttt{ManybodyConverse.factorial\_to\_exponential}) at $\mu = 1$ gives velocity $2 e J R$. On the half-infinite chain $H = \sum_{j \ge 0} J Z_j X_{j+1}$, $D_j$ ($j \ge 0$, $D_{-1} := 0$) satisfy $i[H, D_j] = 2J(D_{j-1} - D_{j+1})$, giving $\sum_m c_m z^m = (1 + z^{-2}) \exp(2 J t (z^{-1} - z))$. Evaluating at $z = -e^\theta$ ($0 < \theta < \lambda R$) shows that any uniform exponential bound $C_\lambda e^{-\lambda R m + b t}$ under forward cuts requires $b \ge 4 J \sinh(\lambda R)$, hence velocity at least $4 J R$. The sharp long-time constant between $4 J R$ and $2 e J R$ under the simultaneous all-cut norm $J_{\mathrm{cut}}$ is distinct from the sharp factorial coefficient $(2J)^m / m!$ established in Proposition~\ref{prop:factorial}.
+\end{remark}
+
+\section{Velocity Divergence Under Per-Site Budgets and Sharp \texorpdfstring{$\Theta(b J R)$}{Theta(bJR)} Scaling}\label{sec:velocity}
+
+\subsection{Infinite Velocity at Fixed Qubit Dimension}
+
+\begin{theorem}[Infinite velocity under per-site budgets at local dimension $2$]\label{thm:infvel}
+For every integer $m \ge 2$, $J > 0$, and $R > 0$, there exists a finite metric space $(\Lambda, d)$ of qubits ($\dim \HH_x = 2$ at every $x \in \Lambda$) with single-qubit input $X_0$ and single-qubit output $Z_m$ at distance $d(0, m) = m R$ such that every interaction term has diameter at most $R$ and $\sup_t \sup_{x \in \Lambda} \sum_{Z \ni x} \|h_Z(t)\| \le J$, yet:
+\begin{enumerate}
+  \item \emph{(Time-dependent control)} A piecewise constant Hamiltonian achieves $\|[U(T, 0) X_0, Z_m]\| = 2$ in time $T = \frac{\pi}{4J}\big(2 + \frac{m-2}{q}\big)$ for arbitrary $q \ge 1$; choosing $q = m$ gives $T < \frac{3\pi}{4J}$ uniformly in $m$.
+  \item \emph{(Static single-qubit-endpoint chain)} There is a time-independent Hamiltonian achieving $\|[U(T, 0) X_0, Z_m]\| = 2$ in sublinear time $T = \pi \sqrt{m} / (2J)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Arrange sites into $m + 1$ layers $L_0, L_1, \dots, L_m$, with single qubits at $L_0 = \{0\}$ and $L_m = \{m\}$ and a $q \times q$ qubit grid indexed by $(i, r, c)$ ($1 \le r, c \le q$) in each internal layer $L_i$ ($1 \le i \le m - 1$). Define the metric $d$ by setting $d(x, y) = R$ for distinct $x, y$ in the same or adjacent layers and $d(x, y) = |i - j| R$ for $x \in L_i$, $y \in L_j$ with $|i - j| \ge 2$. Every subset of $L_i \cup L_{i+1}$ has diameter at most $R$. (Placing layer centers at spacing $R / 2$ on $\R$ and each layer in an interval of radius $R / 10$ realizes the same diameter bound inside $\R$ when no minimum inter-site separation is imposed.)
+
+In each internal layer $L_i$, define the row $X$-operators and column $Z$-operators
+\[
+  X_{i, r} := \bigotimes_{c=1}^q X_{(i, r, c)}, \qquad
+  Z_{i, c} := \bigotimes_{r=1}^q Z_{(i, r, c)} \qquad (1 \le r, c \le q).
+\]
+Every $X_{i,r}$ overlaps every $Z_{i,c}$ at the single qubit $(i, r, c)$, so $\{X_{i,r}, Z_{i,c}\} = 0$. The $2(q - 1)$ stabilizer generators $X_{i,1} X_{i,r}$ ($2 \le r \le q$) and $Z_{i,1} Z_{i,c}$ ($2 \le c \le q$) pairwise commute (each $X$-stabilizer meets each $Z$-stabilizer at $4$ qubits) and are linearly independent over $\F_2$ (verified for $q = 2, \dots, 8$ in \texttt{verify.py}), so their common $+1$ eigenspace $\mathcal{C}_i$ has dimension $2^{(q-1)^2} \ge 1$. On $\mathcal{C} := \HH_0 \otimes \big(\bigotimes_{i=1}^{m-1} \mathcal{C}_i\big) \otimes \HH_m$, all $X_{i,r}$ coincide with one logical operator $\bar{X}_i$, all $Z_{i,c}$ coincide with $\bar{Z}_i$ satisfying $\{\bar{X}_i, \bar{Z}_i\} = 0$, and $\mathcal{C}$ is invariant under every $X_{i,r}$ and $Z_{i,c}$.
+
+Between adjacent internal layers $L_i$ and $L_{i+1}$ ($1 \le i \le m - 2$), the $q$ operators $Z_{i,r} X_{i+1,r}$ ($1 \le r \le q$) act on pairwise disjoint qubit sets: column $r$ of $L_i$ and row $r$ of $L_{i+1}$. On $\mathcal{C}$, their sum $H_{i, i+1} = J \sum_{r=1}^q Z_{i,r} X_{i+1,r}$ restricts to $q J \bar{Z}_i \bar{X}_{i+1}$. For the endpoints, $H_{0,1} = J Z_0 X_{1,1}$ and $H_{m-1,m} = J Z_{m-1,1} X_m$ each consist of one term of norm $J$.
+
+\emph{(1) Time-dependent protocol.} Apply $H_{0,1}$ for duration $\pi / (4J)$, then $H_{i,i+1}$ ($1 \le i \le m - 2$) sequentially each for duration $\pi / (4 q J)$, and finally $H_{m-1,m}$ for duration $\pi / (4J)$. At every instant each physical qubit belongs to at most one term of norm $J$. Since $e^{i t \alpha A} B e^{-i t \alpha A} = i A B$ when $A^2 = I$, $\{A, B\} = 0$, and $2 \alpha t = \pi / 2$, $X_0$ evolves on $\mathcal{C}$ to $Y_0 \bar{Y}_1 \cdots \bar{Y}_{m-1} X_m$, which anticommutes with $Z_m$, giving $\|[U(T, 0) X_0, Z_m]\| = 2$ at $T = \frac{\pi}{4J}(2 + \frac{m-2}{q})$. Choosing $q = m$ yields $T < \frac{3\pi}{4J}$. (When endpoints are also $q \times q$ grids with logical observers $X_{0,1}, Z_{m,1}$, all $m$ bonds may remain static at logical strength $q J$, making velocity grow linearly in $q$ as $m \to \infty$.)
+
+\emph{(2) Static single-qubit-endpoint chain.} Fix $q = m$ and set
+\[
+  H := g_0 Z_0 X_{1,1} + \sum_{j=1}^{m-2} \frac{g_j}{m} \sum_{r=1}^m Z_{j,r} X_{j+1,r} + g_{m-1} Z_{m-1,1} X_m,
+  \qquad g_j := \frac{J}{2\sqrt{m}} \sqrt{(j+1)(m-j)}.
+\]
+The endpoint qubits $0$ and $m$ each touch a single term of norm $g_0 = g_{m-1} = J / 2 \le J$. For each internal bond $1 \le j \le m - 2$, each of the $m$ disjoint physical terms has norm
+\[
+  \frac{g_j}{m} = \frac{J}{2 m \sqrt{m}} \sqrt{(j+1)(m-j)} \le \frac{J(m+1)}{4 m \sqrt{m}} \le \frac{J}{2} \qquad (\forall m \ge 2).
+\]
+Every internal qubit belongs to at most two bonds, each of norm at most $J / 2$, giving $\sup_x \sum_{Z \ni x} \|h_Z\| \le J$.
+
+On $\mathcal{C}$, $H|_{\mathcal{C}} = \sum_{j=0}^{m-1} g_j \bar{Z}_j \bar{X}_{j+1}$. For $D_0 = X_0$ and $D_k = Y_0 \bar{Y}_1 \cdots \bar{Y}_{k-1} \bar{X}_k$ ($1 \le k \le m$),
+\[
+  i[H|_{\mathcal{C}}, D_k] = 2 g_{k-1} D_{k-1} - 2 g_k D_{k+1}
+  = \frac{J}{\sqrt{m}} \Big(\sqrt{k(m+1-k)}\,D_{k-1} - \sqrt{(k+1)(m-k)}\,D_{k+1}\Big).
+\]
+This equals $\frac{J}{\sqrt{m}}$ times the spin-$m/2$ rotation generator $2 i S_y$ on $\mathrm{Sym}^m(\C^2)$ in the normalized Dicke basis $|k\rangle = \binom{m}{k}^{-1/2} \sum_{|s|=k} |s\rangle$~\cite{CDEL04}. Because $\exp(\theta \cdot 2 i S_y) = \exp(\theta(\sigma^+ - \sigma^-))^{\otimes m}$ sends $|0\rangle^{\otimes m}$ to $(-1)^m |1\rangle^{\otimes m}$ at $\theta = \pi / 2$ (verified in exact rational arithmetic for $m = 2, \dots, 6$ in \texttt{verify.py}), setting $\theta = J T / \sqrt{m} = \pi / 2$ gives $U(T, 0) X_0|_{\mathcal{C}} = (-1)^m D_m$ at $T = \frac{\pi \sqrt{m}}{2J}$, where $\|[D_m, Z_m]\| = 2$.
+\end{proof}
+
+\subsection{Removal of Diameter and Positivity Hypotheses}
+
+\begin{proposition}[Failure without diameter or positivity]\label{prop:hypotheses}
+\leavevmode
+\begin{enumerate}
+  \item Without $\diam(Z) \le R$, a single two-site term $H = J Z_0 X_m$ has cut norm $\le J$ across every cut and achieves $\|[U(T, 0) X_0, Z_m]\| = 2$ at $T = \pi / (4J)$ for arbitrary $d(0, m)$.
+  \item In the class of real-time unital, adjoint-preserving local linear generators on a nearest-neighbor chain of $m + 1$ qubits ($m \ge 2$) at spacing $R$, permitting the non-positive single-site generator $D_x(X) = J\big(X - \frac{1}{2}\Tr_x(X) \otimes I_x\big)$ (of operator norm $\le 2J$) alongside nearest-neighbor couplings $J Z_j X_{j+1}$ yields $\|[U(T, 0) X_0, Z_m]\| / 2 > 1$ in time $T = \frac{1}{mJ} + \frac{2 \log m}{J} = O(\log m / J)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is immediate from $e^{i \frac{\pi}{4} Z_0 X_m} X_0 e^{-i \frac{\pi}{4} Z_0 X_m} = Y_0 X_m$. For~(2), apply $H_j = J Z_j X_{j+1}$ sequentially for $j = 0, \dots, m - 1$, each for angle $\theta = m^{-2}$ (time $1 / (m^2 J)$ per step, total time $1 / (m J)$). By induction, $X_0$ evolves to
+\[
+  \cos(2\theta) X_0 + \sum_{k=1}^{m-1} \sin^k(2\theta) \cos(2\theta)\,Y_0 \cdots Y_{k-1} X_k + \sin^m(2\theta)\,Y_0 \cdots Y_{m-1} X_m.
+\]
+Next apply $\sum_{x=0}^m D_x$ simultaneously for duration $t_2 = \frac{2 \log m}{J}$. Since $D_x(I_x) = 0$ and $D_x(P_x) = J P_x$ for every traceless Pauli $P_x$, the unique string touching site $m$ (which has Pauli weight $m + 1$) is amplified by $e^{(m+1) J t_2} = m^{2(m+1)}$, while all other terms commute with $Z_m$. For $m \ge 2$, $\sin(2/m^2) > 2/m^2 - (2/m^2)^3/6 \ge m^{-2}$, so
+\[
+  \sin^m\!\left(\frac{2}{m^2}\right) m^{2(m+1)} \ge m^2 \ge 4 > 1
+\]
+(\texttt{ManybodyConverse.nonpositive\_amplification}), giving normalized commutator $> 1$ at $T = \frac{1}{mJ} + \frac{2 \log m}{J}$.
+\end{proof}
+
+\begin{remark}[Role of complete positivity]
+Extending the Duhamel proof of Theorem~\ref{thm:converse} to non-unitary local semigroups requires three ingredients: operator-norm contractivity of the full and truncated propagators, support preservation of the truncated propagators, and the boundary norm bound. Unital complete positivity guarantees contractivity uniformly with ancillas; conversely, dropping complete positivity does not universally destroy locality (a single-site transpose preserves operator norm without complete positivity and induces zero spatial propagation, though its ancilla extension is not contractive).
+\end{remark}
+
+\subsection{Recovery Under Body-Size Cap and Sharp \texorpdfstring{$\Theta(b J R)$}{Theta(bJR)} Scaling}
+
+\begin{theorem}[Degree-weighted recovery and sharp $\Theta(b J R)$ velocity scaling]\label{thm:body}
+Let $H(t) = \sum_Z h_Z(t)$ have $\diam(Z) \le R$ and weighted per-site budget
+\[
+  \kappa := \esssup_t \sup_{x \in \Lambda} \sum_{Z \ni x} |Z|\,\|h_Z(t)\| < \infty.
+\]
+Then for every $S, B \subseteq \Lambda$ with $d(S, B) > (m - 1) R$, $X \in \A_S$, $Y \in \A_B$, $t \ge 0$, and $\mu \ge 0$,
+\begin{equation}\label{eq:weighted}
+  \frac{\|[U(t, 0) X, Y]\|}{2 \|X\| \|Y\|}
+  \le |S| \sum_{j \ge m} \frac{(2 \kappa t)^j}{j!}
+  \le |S| \exp(-\mu m + 2 \kappa t e^\mu).
+\end{equation}
+In particular, for the class of Hamiltonians with local qubit dimension $2$, $\diam(Z) \le R$, per-site norm sum $\sup_x \sum_{Z \ni x} \|h_Z(t)\| \le J$, and bounded body size $|Z| \le b$ ($b \ge 2$), the optimal size-uniform Lieb--Robinson velocity $v_{\mathrm{opt}}(b)$ satisfies
+\[
+  \frac{4 \lfloor b / 2 \rfloor}{\pi} J R \le v_{\mathrm{opt}}(b) \le 2 e b J R,
+\]
+hence $v_{\mathrm{opt}}(b) = \Theta(b J R)$.
+\end{theorem}
+
+\begin{proof}
+Fix $t > 0$ and $Y \in \A_B$ with $\|Y\| = 1$. For $S \subseteq \Lambda$ and $a \in [0, t]$, define
+\[
+  F_S(a) := \sup_{X \in \A_S,\, \|X\| \le 1} \frac{\|[U(t, a) X, Y]\|}{2}.
+\]
+Since $\partial_a U(t, a)(X) = -i [U(t, a) H_S(a), U(t, a) X]$ with $H_S(a) = \sum_{Z \cap S \ne \varnothing} h_Z(a)$, the Jacobi identity gives
+\[
+  \partial_a [U(t, a) X, Y]
+  = -i \big[U(t, a) H_S(a), [U(t, a) X, Y]\big] + i \big[U(t, a) X, [U(t, a) H_S(a), Y]\big].
+\]
+Conjugating out the norm-preserving rotation generated by the first term and integrating from $a$ to $t$ yields
+\[
+  F_S(a) \le \one_{S \cap B \ne \varnothing} + 2 \sum_{Z \cap S \ne \varnothing} \int_a^t \|h_Z(s)\| F_Z(s)\,ds.
+\]
+Following~\cite{NS06}, iterating $N$ times generates chains $Z_1, \dots, Z_j$ with $Z_1 \cap S \ne \varnothing$ and $Z_{r+1} \cap Z_r \ne \varnothing$. At each step, $\sum_{Z' \cap W \ne \varnothing} |Z'|\,\|h_{Z'}(s)\| \le \sum_{x \in W} \sum_{Z' \ni x} |Z'|\,\|h_{Z'}(s)\| \le \kappa |W|$, so by induction the $j$-th term is bounded by $|S| (2 \kappa (t - a))^j / j!$. Because $F_Z \le 1$, the remainder after $N$ iterations vanishes as $N \to \infty$. Since $\diam(Z_r) \le R$ and $d(S, B) > (m - 1) R$, all terms with $j < m$ vanish. Setting $a = 0$ yields the first inequality in~\eqref{eq:weighted}, and \texttt{ManybodyConverse.factorial\_to\_exponential} converts the partial sums to $\exp(-\mu m + 2 \kappa t e^\mu)$.
+
+When $|Z| \le b$ and $\sup_x \sum_{Z \ni x} \|h_Z(t)\| \le J$, we have $\kappa \le b J$; setting $\mu = 1$ in~\eqref{eq:weighted} gives velocity $2 e b J R$. Conversely, for $b \ge 2$, take the time-dependent grid of Theorem~\ref{thm:infvel} with $q = \lfloor b / 2 \rfloor \ge 1$ and send $m \to \infty$. Each physical term acts on at most $2q \le b$ qubits (the endpoint terms act on $q + 1 \le 2q$ qubits), and transmission across distance $m R$ completes at $T = \frac{\pi}{4J}(2 + \frac{m-2}{q})$ with unit normalized commutator, yielding
+\[
+  \lim_{m \to \infty} \frac{m R}{T} = \frac{4 q}{\pi} J R = \frac{4 \lfloor b / 2 \rfloor}{\pi} J R.
+\]
+Any exponential bound with positive decay rate and size-uniform prefactor therefore requires velocity at least $\frac{4 \lfloor b/2 \rfloor}{\pi} J R$. (In $\R^D$ with minimum inter-site separation $\delta > 0$, packing disjoint balls of radius $\delta / 2$ inside a ball of radius $R + \delta / 2$ yields $b \le (1 + 2R/\delta)^D$.)
+\end{proof}
+
+\section{Single-Particle Multichannel Exact \texorpdfstring{$\arsinh$}{arsinh} Propagation and Optimal Rate}\label{sec:multichannel}
+
+\subsection{Multichannel Setting and Two-Way \texorpdfstring{$\arsinh$}{arsinh} Theorem}
+
+Let $(\Lambda, d)$ be a finite metric space, and let $\HH = \bigoplus_{x \in \Lambda} \HH_x$ be a finite-dimensional direct sum of local site Hilbert spaces with orthogonal projections $P_D = \bigoplus_{x \in D} I_{\HH_x}$ for $D \subseteq \Lambda$. Let $s \mapsto H(s)$ be a continuous family of Hermitian operators on $\HH$ with unitary propagator $U(a + t, a)$ solving $\dot{U} = -i H(s) U$ ($\hbar = 1$), $U(a, a) = I$. For an operator $C$, let $s_1(C) \ge s_2(C) \ge \cdots \ge 0$ denote its singular values (padded with zeros if needed). Fix $q \ge 1$ and define the Ky Fan $q$-norm $\|C\|_{(q)} := \sum_{i=1}^q s_i(C)$ and the $q$-channel cut budget
+\[
+  \beta_q(H) := \max_{D \subseteq \Lambda} \|P_{D^c} H P_D\|_{(q)}.
+\]
+For $q > 1$, $\beta_q$ strictly refines the operator-norm cut budget $\beta_1$: cut singular values $(4, 3)$ and $(4, 4)$ share $\beta_1 = 4$ but are separated by $\beta_2 = 7 < 8$.
+
+\begin{theorem}[Exact multichannel propagation theorem]\label{thm:multichannel}
+Fix $R > 0$, $q \ge 1$, and $J_q \ge 0$. For disjoint nonempty $A, B \subseteq \Lambda$, set $k := \lceil d(A, B) / R \rceil \ge 1$ and $m_i := s_i(P_B U(a + t, a) P_A)$. The following two statements are equivalent:
+\begin{enumerate}
+  \item At every time $s$, $H_{xy}(s) = 0$ whenever $d(x, y) > R$, and $\beta_q(H(s)) \le J_q$.
+  \item For all disjoint nonempty $A, B \subseteq \Lambda$, all initial times $a$, all $t \ge 0$, and all $\mu > 0$,
+  \begin{equation}\label{eq:T}
+    \sum_{i=1}^q \arsinh\!\big(m_i \sinh(k\mu)\big) \le J_q t \sinh\mu.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Forward (1) $\implies$ (2).} Set $F(x) := \min(k, \lceil d(x, A) / R \rceil) \in \{0, 1, \dots, k\}$, so $F|_A = 0$, $F|_B = k$, and $|F(x) - F(y)| \le 1$ whenever $d(x, y) \le R$. Letting $E_j := P_{\{x : F(x) = j\}}$, the range condition yields $H = H_0 + L + L^*$ with $[H_0, F] = 0$ and $L = \sum_{j=0}^{k-1} E_{j+1} H E_j$.
+
+Put $D := e^{\mu F}$ and $T(s) := D U(a + s, a) D^{-1}$. Then $\dot{T} = -i (H_0 + e^\mu L + e^{-\mu} L^*) T$, whose generator has Hermitian part $B_\mu = -i \sinh\mu\,(L - L^*)$. Conjugating by the layer-phase unitary $\Phi = \sum_{j=0}^k (-i)^j E_j$ gives $\Phi^* B_\mu \Phi = \sinh\mu\,(L + L^*)$. Because $L + L^*$ is bipartite between $D_{\mathrm{even}} = \bigcup_{j\text{ even}} \{F = j\}$ and $D_{\mathrm{odd}} = D_{\mathrm{even}}^c$, its off-diagonal block is the cut block $C = P_{D_{\mathrm{even}}^c} H P_{D_{\mathrm{even}}}$, whose positive eigenvalues are the positive singular values $s_i(C)$. By Ky Fan's variational principle~\cite{Fan51,OW92} (\texttt{ManybodyConverse.support}), for every $1 \le j \le \min(q, \dim \HH)$, the sum $\Lambda_j(B_\mu)$ of the $j$ largest eigenvalues of $B_\mu$ satisfies
+\[
+  \Lambda_j(B_\mu) = \sinh\mu \sum_{i=1}^j s_i(C) \le \sinh\mu\,\|C\|_{(q)} \le J_q \sinh\mu.
+\]
+
+For any isometric matrix $V$ with $j$ orthonormal columns, $Z(s) := T(s) V$ has full column rank $j$, and Jacobi's determinant derivative (cf.~\cite{Dal24}) yields
+\[
+  \frac{d}{ds} \log\sqrt{\det(Z^* Z)} = \Tr\!\big(B_\mu\, Z (Z^* Z)^{-1} Z^*\big) \le \Lambda_j(B_\mu) \le J_q \sinh\mu,
+\]
+since $Z (Z^* Z)^{-1} Z^*$ is a rank-$j$ orthogonal projection. Choosing $V$ to span the top $j$ right singular vectors of $T(t)$ and integrating over $[0, t]$ yields $\sum_{i=1}^j \log s_i(T(t)) \le J_q t \sinh\mu$.
+
+Next set $u := k \mu$, $h := e^u$, and compress at the two endpoints:
+\[
+  T_0 := e^{u P_B}\, U\, e^{-u(I - P_A)} = (e^{u P_B} D^{-1})\, T\, (D e^{-u(I - P_A)}).
+\]
+Because $0 \le F \le k$, $F|_A = 0$, and $F|_B = k$, both outer factors are contractions, so $s_i(T_0) \le s_i(T)$ for all $i$. Decompose $(P_A, U^* P_B U)$ into orthogonal Jordan principal-angle blocks. On each two-dimensional plane with $m_i \in (0, 1)$ ($c_i = \sqrt{1 - m_i^2}$), aligning input/output bases with $(P_A, I - P_A)$ and $(P_B, I - P_B)$ puts $U$ in the form $\begin{pmatrix} m_i & c_i \\ -c_i & m_i \end{pmatrix}$, so $T_0$ restricts to
+\[
+  W_i = \begin{pmatrix} h m_i & c_i \\ -c_i & m_i / h \end{pmatrix},
+  \qquad \det W_i = 1, \qquad \Tr(W_i^* W_i) = 2 + (h - h^{-1})^2 m_i^2.
+\]
+By \texttt{ManybodyConverse.csPencil}, \texttt{reciprocalRoots}, and \texttt{csArsinhRoots}, the eigenvalues of $W_i^* W_i$ are $e^{\pm 2 x_i}$ with $x_i = \arsinh(m_i \sinh u) > 0$. On the one-dimensional block $m_i = 1$, $T_0$ acts as $h = e^{\arsinh(\sinh u)}$; on orthogonal blocks ($m_i = 0$), the singular values of $T_0$ lie in $\{1, h^{-1}\}$, whose logarithms are non-positive. Thus the strictly positive log-singular values of $T_0$ are precisely $\arsinh(m_i \sinh(k\mu))$ for all $m_i > 0$. Taking $j = \min(q, \rank(P_B U P_A))$ yields~\eqref{eq:T}. Equality for $j > 0$ holds iff the outer contractions preserve the product of the top $j$ singular values and the propagated top-$j$ right singular subspace lies in a top-$j$ eigenspace of $B_\mu(s)$ of trace $J_q \sinh\mu$ for almost every $s \in [0, t]$; for $j = 0$, equality holds iff $J_q t = 0$.
+
+\emph{Converse (2) $\implies$ (1).} As $t \downarrow 0$, $P_B U(a+t, a) P_A = -i t P_B H(a) P_A + o(t)$, so $m_i / t \to s_i(P_B H(a) P_A)$. Dividing~\eqref{eq:T} by $t$ and sending $t \downarrow 0$ yields
+\[
+  \|P_B H(a) P_A\|_{(q)} \frac{\sinh(k\mu)}{\sinh\mu} \le J_q \qquad (\forall \mu > 0).
+\]
+If $d(x, y) > R$, taking $A = \{x\}$ and $B = \{y\}$ gives $k \ge 2$ and $\sinh(k\mu)/\sinh\mu \ge 2 \cosh\mu \to \infty$ as $\mu \to \infty$, forcing $H_{xy}(a) = 0$. Taking $A = D$ and $B = D^c$ for any cut $D$ gives $k \ge 1$ and $\sinh(k\mu)/\sinh\mu \ge 1$, hence $\|P_{D^c} H(a) P_D\|_{(q)} \le J_q$ and $\beta_q(H(a)) \le J_q$.
+\end{proof}
+
+\begin{remark}[Tightness of converse hypotheses]
+Testing only finitely many weights $\mu \le \mu_{\max}$ admits a range-$2R$ direct coupling $h = J_q / (2 \cosh\mu_{\max})$ on two sites at distance $2R$ for all $t \ge 0$. Testing only a single time $t = \pi$ fails on a range-$2$ coupling $H_{13} = 1$ or an over-strength bond $H_{12} = 2$ (both have vanishing transfer at $t = \pi$), while adding a non-Hermitian shift $i \gamma I$ scales transfer by $e^{\gamma t}$ and violates the $\mu \downarrow 0$ amplitude cap $1$ at $J = 1, t = 1, \gamma = 2$.
+\end{remark}
+
+\subsection{Coherent Relative Entropy Loss and Optimal Rate \texorpdfstring{$b_*(\lambda)$}{b*(lambda)}}
+
+Let $V$ be an isometric embedding of a $q$-dimensional input space into $\HH_A$, and put $C := V^* U^* P_B U V$. Transmitting half of a maximally entangled state across $q$ modes and retaining a failure flag upon projection outside $B$ yields $\sigma = (C^T / q) \oplus (1 - \Tr(C) / q)$ versus the ideal state $\omega = (I_q / q) \oplus 0$, with quantum relative entropy
+\[
+  D(\omega \| \sigma) = -q^{-1} \log\det C, \qquad \min_V D(\omega \| \sigma) = -2 \log M_q, \qquad M_q := (m_1 \cdots m_q)^{1/q}.
+\]
+
+\begin{proposition}[Multichannel geometric-mean and Legendre entropy bounds]\label{prop:entropy}
+Under~\eqref{eq:T}, put $v := J_q t \sinh\mu / q$ and $Q := J_q t / q$. Then for every $\mu > 0$,
+\begin{equation}\label{eq:geom}
+  M_q \le \min\!\left(1, \frac{\sinh v}{\sinh(k\mu)}\right) \le \min\!\big(1, e^{-k\mu + v}\big),
+  \qquad \min_V D(\omega \| \sigma) \ge 2 \left[\log \frac{\sinh(k\mu)}{\sinh v}\right]_+.
+\end{equation}
+Moreover, whenever $k > Q > 0$, optimizing $\mu = \arcosh(k / Q)$ yields
+\[
+  \min_V D(\omega \| \sigma) \ge 2 \left(k \arcosh\!\left(\frac{k}{Q}\right) - \sqrt{k^2 - Q^2}\right) > 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $(\log\sinh x)'' = -\sinh^{-2} x < 0$, the function $\log\sinh$ is strictly concave on $(0, \infty)$ (\texttt{ManybodyConverse.\allowbreak logSinhTangent}). Applying Jensen's inequality (\texttt{entropyBound}, \texttt{multichannelGeomMean}) to $x_i = \arsinh(m_i \sinh(k\mu))$ under $\sum_{i=1}^q x_i \le q v$ yields
+\[
+  \prod_{i=1}^q m_i \le \left(\frac{\sinh v}{\sinh(k\mu)}\right)^q
+\]
+(the case where some $m_i = 0$ is trivial). Since $\sinh v / \sinh(k\mu) \le e^{-k\mu + v}$ whenever $v \le k\mu$ (and both $\min(1, \cdot)$ terms equal $1$ when $v > k\mu$), taking $q$-th roots and $-2 \log(\cdot)$ gives~\eqref{eq:geom}. For $k > Q > 0$, evaluating $k\mu - Q\sinh\mu$ at $\mu_0 = \log(k/Q + \sqrt{(k/Q)^2 - 1}) = \arcosh(k/Q) > 0$ yields $k \arcosh(k/Q) - \sqrt{k^2 - Q^2} > 0$ (\texttt{ManybodyConverse.\allowbreak multichannelArCoshGap}).
+\end{proof}
+
+\begin{theorem}[Optimal size-uniform exponential rate]\label{thm:optrate}
+Fix $R > 0$, $q \ge 1$, $J_q > 0$, and $\lambda > 0$. The smallest constant $b$ for which there exists $C_\lambda < \infty$ such that every finite system satisfying condition~(1) of Theorem~\ref{thm:multichannel} obeys $M_q \le C_\lambda e^{-\lambda d(A, B) + b t}$ for all disjoint nonempty $A, B$ and $t \ge 0$ is
+\[
+  b_*(\lambda) = \frac{J_q}{q} \sinh(\lambda R), \qquad \inf_{\lambda > 0} \frac{b_*(\lambda)}{\lambda} = \frac{R J_q}{q}.
+\]
+\end{theorem}
+
+\begin{proof}
+The upper bound $b \le (J_q / q) \sinh(\lambda R)$ follows from~\eqref{eq:geom} at $\mu = \lambda R$ using $k \ge d(A, B) / R$.
+
+For the lower bound, set $j := J_q / q$ and consider the integer line $\Z$ at lattice spacing $R$, with explicit site space $\HH_x = \C^q$ at every $x \in \Z$ and Hamiltonian $H = H_{\mathrm{line}} \otimes I_q$, where $H_{\mathrm{line}} = \frac{j}{2}(S + S^*)$ and $(S \psi)_n = \psi_{n-1}$. On any finite truncation $\Lambda_L = \{-L, \dots, L\}$ with $H^{(L)} = H_{\mathrm{line}}^{(L)} \otimes I_q$, every cut $D \subseteq \Lambda_L$ satisfies $\|P_{D^c} H_{\mathrm{line}}^{(L)} P_D\| \le \|H_{\mathrm{line}}^{(L)}\| \le j$. Since every singular value of $P_{D^c} H^{(L)} P_D$ is a singular value of $P_{D^c} H_{\mathrm{line}}^{(L)} P_D$ repeated $q$ times, we have $\beta_q(H^{(L)}) \le q j = J_q$ uniformly in $L$, and interaction range $R$.
+
+For $A = \{0\}$ and $B = \{n\}$ ($n \ne 0$, $d(A, B) = |n| R$), we have $P_B U^{(L)}(t) P_A = a_n^{(L)}(t) I_q$, hence $M_q^{(L)} = |a_n^{(L)}(t)| \le C_\lambda e^{-\lambda |n| R + b t}$. For any fixed $n, t$, the first $L - |n|$ terms of the power series of $e^{-i t H_{\mathrm{line}}^{(L)}} e_0$ coincide identically with those of $e^{-i t H_{\mathrm{line}}} e_0$ (verified in exact integer arithmetic in \texttt{verify.py}), and the tail is bounded by $\sum_{r \ge L - |n|} (j t)^r / r! \to 0$ as $L \to \infty$. Thus $a_n(t) = \lim_{L \to \infty} a_n^{(L)}(t)$ obeys $|a_n(t)| \le C_\lambda e^{-\lambda |n| R + b t}$ for all $n \ne 0$ and $t \ge 0$, with $|a_0(t)| \le 1$.
+
+For $0 < \theta < \lambda R$, evaluate the absolutely convergent Laurent series
+\[
+  \sum_{n \in \Z} a_n(t) z^n = \exp\!\left(-i \frac{j t}{2}(z + z^{-1})\right)
+\]
+at $z = i e^\theta$. Since $z + z^{-1} = 2 i \sinh\theta$, the right-hand side has modulus $e^{j t \sinh\theta}$, while the left-hand side is bounded by
+\[
+  |a_0(t)| + \sum_{n \ne 0} C_\lambda e^{-\lambda |n| R + b t} e^{\theta n}
+  \le 1 + C_\lambda e^{b t} \left(\frac{e^{-(\lambda R - \theta)}}{1 - e^{-(\lambda R - \theta)}} + \frac{e^{-(\lambda R + \theta)}}{1 - e^{-(\lambda R + \theta)}}\right).
+\]
+Sending $t \to \infty$ forces $b \ge j \sinh\theta$, and sending $\theta \uparrow \lambda R$ gives $b \ge j \sinh(\lambda R) = (J_q / q) \sinh(\lambda R)$. Since $\sinh(\lambda R) / \lambda$ increases strictly on $(0, \infty)$ with limit $R$ as $\lambda \downarrow 0$, we conclude $\inf_{\lambda > 0} b_*(\lambda) / \lambda = R J_q / q$.
+\end{proof}
+
+\section{Formalization and Exact-Arithmetic Scope}\label{sec:formal}
+
+Table~\ref{tab:lean} lists the fifteen formalized declarations in the Lean~4.37.1 library \texttt{ManybodyConverse} and their roles in the manuscript.
+
+\begin{table}[ht]
+\centering
+\caption{Formalized declarations in the Lean~4.37.1 library \texttt{ManybodyConverse}.}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Declaration & Module & Role in Manuscript \\
+\midrule
+\texttt{finrank\_hermitianSubspace} & \texttt{ExtremeRank} & $\dim_\R \HH_{\mathrm{sa}}(\C^n) = n^2$ (Lemma~\ref{lem:extrank}) \\
+\texttt{extremePoint\_rank\_le} & \texttt{ExtremeRank} & Extreme-point rank bound $r \le d_{S^c}$ on $\FF_\tau$ (Lemma~\ref{lem:extrank}) \\
+\texttt{bipartite\_rank5\_separator} & \texttt{ExtremeRank} & Explicit $3 \times 2$ rank-$5$ dual separator (Remark~\ref{rem:rank5}) \\
+\texttt{commutator\_unitary\_lower} & \texttt{Propagation} & Purification-to-commutator step (Lemma~\ref{lem:firstorder}) \\
+\texttt{factorial\_to\_exponential} & \texttt{Propagation} & Tail conversion to $\exp(-\mu m + a e^\mu)$ (Prop.~\ref{prop:factorial}, Thm.~\ref{thm:body}) \\
+\texttt{nonpositive\_amplification} & \texttt{Propagation} & $(\sin(2/m^2))^m m^{2(m+1)} \ge m^2 > 1$ (Prop.~\ref{prop:hypotheses}) \\
+\texttt{slot} & \texttt{Spectral} & Single-coordinate variational bound (Thm.~\ref{thm:multichannel}) \\
+\texttt{support} & \texttt{Spectral} & Ky Fan spectral variational bound (Thm.~\ref{thm:multichannel}) \\
+\texttt{csPencil} & \texttt{Spectral} & Characteristic polynomial of $2 \times 2$ CS block $W$ (Thm.~\ref{thm:multichannel}) \\
+\texttt{reciprocalRoots} & \texttt{Spectral} & Factorization $z^2 - (2 + d^2)z + 1 = (z - s^2)(z - t^2)$ (Thm.~\ref{thm:multichannel}) \\
+\texttt{csArsinhRoots} & \texttt{Spectral} & Exact $\arsinh$ singular-value factorization of $W^* W$ (Thm.~\ref{thm:multichannel}) \\
+\texttt{logSinhTangent} & \texttt{Entropy} & Global tangent bound for $\log\sinh$ on $(0, \infty)$ (Prop.~\ref{prop:entropy}) \\
+\texttt{entropyBound} & \texttt{Entropy} & Multichannel Jensen bound for $\sum \log\sinh(x_i)$ (Prop.~\ref{prop:entropy}) \\
+\texttt{multichannelGeomMean} & \texttt{Entropy} & Geometric-mean and exponential decay from~\eqref{eq:T} (Prop.~\ref{prop:entropy}) \\
+\texttt{multichannelArCoshGap} & \texttt{Entropy} & Legendre bound $k \arcosh(k/Q) - \sqrt{k^2 - Q^2} > 0$ (Prop.~\ref{prop:entropy}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:lean} covers the concrete complex-matrix extreme-point rank theorem, the $3 \times 2$ rank-$5$ dual separator, the purification-to-commutator algebraic inequality, the Ky Fan spectral support bound, the $2 \times 2$ CS $\arsinh$ factorization, the multichannel concavity and Legendre entropy inequalities, the factorial-to-exponential tail bound, and the non-positive amplification bound. The continuous-time Duhamel expansion, finite-dimensional Hahn--Banach duality, measurable selection, stabilizer grid and spin-$m/2$ constructions, backward Jacobi iteration, compound-matrix volume growth, and Laurent-series optimality are proved analytically in Sections~\ref{sec:converse}--\ref{sec:multichannel}; \texttt{verify.py} checks the finite $3 \times 2$ extreme-point reduction and unitary attainment, the Pauli chain Taylor coefficients ($m = 1, \dots, 5$), the $q \times q$ stabilizer grids ($q = 2, \dots, 8$), the spin-$m/2$ budget ($m = 2, \dots, 64$) and exact spectral transfer ($m = 2, \dots, 6$), the non-positive amplification ($m = 2, \dots, 20$), the $2 \times 2$ CS Gram inertias, the Ky Fan $J_2$ separation, and the finite-path walk agreement in exact integer and rational arithmetic.
+
+\section*{AI-Assistance Disclosure}
+
+This preprint has not been peer reviewed. Large language models (Claude Opus, Gemini, and GPT/Codex) were used in proof search, exact-integer verification, Lean~4 formalization, and drafting. K$\Lambda$RMA Research directed the research, set the verification standards, reviewed all results, and takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{CDEL04}
+M.~Christandl, N.~Datta, A.~Ekert, and A.~J.~Landahl,
+\emph{Perfect State Transfer in Quantum Spin Networks},
+Phys.\ Rev.\ Lett.\ \textbf{92}(18), 187902 (2004).
+DOI: \href{https://doi.org/10.1103/PhysRevLett.92.187902}{10.1103/PhysRevLett.92.187902}.
+
+\bibitem{Cho75}
+M.-D.~Choi,
+\emph{Completely positive linear maps on complex matrices},
+Linear Algebra Appl.\ \textbf{10}(3), 285--290 (1975).
+DOI: \href{https://doi.org/10.1016/0024-3795(75)90075-0}{10.1016/0024-3795(75)90075-0}.
+
+\bibitem{Chr82}
+E.~Christensen,
+\emph{Extensions of derivations II},
+Math.\ Scand.\ \textbf{50}, 111--122 (1982).
+DOI: \href{https://doi.org/10.7146/math.scand.a-11948}{10.7146/math.scand.a-11948}.
+
+\bibitem{CL21}
+C.-F.~Chen and A.~Lucas,
+\emph{Operator growth bounds from graph theory},
+Commun.\ Math.\ Phys.\ \textbf{385}, 1273--1323 (2021); arXiv:1905.03682.
+DOI: \href{https://doi.org/10.1007/s00220-021-04151-6}{10.1007/s00220-021-04151-6}.
+
+\bibitem{CLY23}
+C.-F.~Chen, A.~Lucas, and C.~Yin,
+\emph{Speed limits and locality in many-body quantum dynamics},
+Rep.\ Prog.\ Phys.\ \textbf{86}, 116001 (2023); arXiv:2303.07386.
+DOI: \href{https://doi.org/10.1088/1361-6633/acfaae}{10.1088/1361-6633/acfaae}.
+
+\bibitem{Dal24}
+O.~Dalin, R.~Ofir, E.~Bar-Shalom, A.~Ovseevich, F.~Bullo, and M.~Margaliot,
+\emph{Verifying $k$-contraction without computing $k$-compounds},
+IEEE Trans.\ Autom.\ Control \textbf{69}(3), 1492--1506 (2024); arXiv:2209.01046.
+DOI: \href{https://doi.org/10.1109/TAC.2023.3326058}{10.1109/TAC.2023.3326058}.
+
+\bibitem{Fan51}
+K.~Fan,
+\emph{Maximum properties and inequalities for the eigenvalues of completely continuous operators},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{37}(11), 760--766 (1951).
+DOI: \href{https://doi.org/10.1073/pnas.37.11.760}{10.1073/pnas.37.11.760}.
+
+\bibitem{LR72}
+E.~H.~Lieb and D.~W.~Robinson,
+\emph{The finite group velocity of quantum spin systems},
+Commun.\ Math.\ Phys.\ \textbf{28}(3), 251--257 (1972).
+DOI: \href{https://doi.org/10.1007/BF01645779}{10.1007/BF01645779}.
+
+\bibitem{NS06}
+B.~Nachtergaele and R.~Sims,
+\emph{Lieb--Robinson bounds and the exponential clustering theorem},
+Commun.\ Math.\ Phys.\ \textbf{265}, 119--130 (2006).
+DOI: \href{https://doi.org/10.1007/s00220-006-1556-1}{10.1007/s00220-006-1556-1}.
+
+\bibitem{OW92}
+M.~L.~Overton and R.~S.~Womersley,
+\emph{On the sum of the largest eigenvalues of a symmetric matrix},
+SIAM J.\ Matrix Anal.\ Appl.\ \textbf{13}(1), 41--45 (1992).
+DOI: \href{https://doi.org/10.1137/0613006}{10.1137/0613006}.
+
+\bibitem{Pat98}
+G.~Pataki,
+\emph{On the rank of extreme matrices in semidefinite programs and the multiplicity of optimal eigenvalues},
+Math.\ Oper.\ Res.\ \textbf{23}(2), 339--358 (1998).
+DOI: \href{https://doi.org/10.1287/moor.23.2.339}{10.1287/moor.23.2.339}.
+
+\bibitem{RWW22}
+D.~Ranard, M.~Walter, and F.~Witteveen,
+\emph{A converse to Lieb--Robinson bounds in one dimension using index theory},
+Ann.\ Henri Poincar\'e \textbf{23}, 3905--3979 (2022); arXiv:2012.00741.
+DOI: \href{https://doi.org/10.1007/s00023-022-01193-x}{10.1007/s00023-022-01193-x}.
+
+\bibitem{Sta70}
+J.~G.~Stampfli,
+\emph{The norm of a derivation},
+Pac.\ J.\ Math.\ \textbf{33}(3), 737--747 (1970).
+DOI: \href{https://doi.org/10.2140/pjm.1970.33.737}{10.2140/pjm.1970.33.737}.
+
+\bibitem{WH20}
+Z.~Wang and K.~R.~A.~Hazzard,
+\emph{Tightening the Lieb--Robinson bound in locally-interacting systems},
+PRX Quantum \textbf{1}, 010303 (2020); arXiv:1908.03997.
+DOI: \href{https://doi.org/10.1103/PRXQuantum.1.010303}{10.1103/PRXQuantum.1.010303}.
+
+\bibitem{WW22}
+H.~Wilming and A.~H.~Werner,
+\emph{Lieb--Robinson bounds imply locality of interactions},
+Phys.\ Rev.\ B \textbf{105}, 125101 (2022); arXiv:2006.10062.
+DOI: \href{https://doi.org/10.1103/PhysRevB.105.125101}{10.1103/PhysRevB.105.125101}.
+
+\end{thebibliography}
+
+\end{document}
